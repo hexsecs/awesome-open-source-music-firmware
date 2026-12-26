@@ -1,0 +1,67 @@
+name: Suggest an entry
+description: Suggest a project for the list, or a correction to an existing entry
+title: "[Entry] "
+labels: ["entry"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project name and repository link
+    validations:
+      required: true
+  - type: input
+    id: devices
+    attributes:
+      label: Device(s) it runs on
+      description: Exact model names, e.g. Akai MPC One (Gen 1), M-VAVE FM-1, Maschine+
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Firmware
+        - Platform
+        - Plugin
+        - SDK
+        - Correction to an existing entry
+    validations:
+      required: true
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Official or community
+      options:
+        - Official (manufacturer)
+        - Community (unofficial)
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: Exactly as stated in the repository, with a link to the license file. "No license found" is a valid answer — it goes to Pending verification.
+    validations:
+      required: true
+  - type: textarea
+    id: closed
+    attributes:
+      label: Closed components or requirements
+      description: Binary engines, closed SDKs, required stock firmware version, bring-your-own-ROM, etc. Write "none" if there are none.
+    validations:
+      required: true
+  - type: textarea
+    id: install
+    attributes:
+      label: Install and recovery
+      description: How it installs, and how to get back to stock firmware.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What it does
+      description: One or two sentences, no marketing copy.
+    validations:
+      required: true
